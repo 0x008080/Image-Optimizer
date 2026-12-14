@@ -1,17 +1,25 @@
+/* Palette, fonts and starfield shared with the Mesh Converter. */
 :root {
-  --bg: #0d0d14;
-  --surface: #16161f;
-  --surface-2: #1d1d29;
-  --border: #2a2b3a;
   --text: #b4b8c2;
   --text-h: #f3f4f6;
   --muted: #8b90a0;
-  --teal: #2de2e6;
-  --pink: #ff2e88;
-  --header-h: 72px;
+  --bg: #14151a;
+  --surface: #1d1e25;
+  --border: #2e303a;
+  --accent: #b482ed;
+  --accent-bg: rgba(180, 130, 237, 0.15);
+  --header-bg: rgba(20, 21, 26, 0.8);
+  --warning: #f0c674;
+  --danger: #f28b82;
+  --star: #fff;
+  --star-accent: #b482ed;
+  --streak: rgba(255, 255, 255, 0.16);
+  --star-angle: 30deg;
+  --glow: color-mix(in srgb, var(--accent) 30%, transparent);
 
   --sans: 'Inter Variable', system-ui, 'Segoe UI', Roboto, sans-serif;
-  --brand: 'Orbitron Variable', system-ui, sans-serif;
+  --display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --brand: 'Syne Variable', var(--display);
   --mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
 
   font: 16px/1.6 var(--sans);
@@ -27,27 +35,117 @@
   box-sizing: border-box;
 }
 
-/* Neon haze: teal from the top-left corner, hot pink from the bottom-right. */
 body {
   margin: 0;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  background:
-    radial-gradient(ellipse at 0% 0%, rgba(45, 226, 230, 0.14), transparent 50%),
-    radial-gradient(ellipse at 100% 100%, rgba(255, 46, 136, 0.13), transparent 50%),
-    var(--bg);
-  background-attachment: fixed;
 }
 
 #root {
-  flex: 1;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
+/* The settings and compare panels sit a little lighter than cards. */
+:root {
+  --surface-2: #25262f;
+}
+
+/* Starfield: two fixed layers of tiny dots behind everything. Each layer is a
+   repeating tile of radial-gradient "stars"; the tiles use different sizes so
+   the repetition is hard to spot. Each layer is rotated by --star-angle and
+   drifts "up" in its own rotated frame by exactly one tile, then loops, so the
+   stars travel diagonally with their streaks trailing behind them (transform
+   only, so it's cheap). The layers are oversized so the rotated tiles still
+   cover the whole viewport. The near layer also twinkles. */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: -50% -50% calc(-50% - var(--tile));
+  z-index: -1;
+  transform: rotate(var(--star-angle));
+  pointer-events: none;
+  background-size: var(--tile) var(--tile);
+  animation: star-drift var(--drift) linear infinite;
+}
+
+/* Far layer: many small, dim stars, slow. */
+body::before {
+  --tile: 280px;
+  --drift: 60s;
+  opacity: 0.8;
+  background-image:
+    radial-gradient(1px 1px at 23px 41px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 23px 46px, var(--streak), transparent),
+    radial-gradient(1px 1px at 97px 13px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 97px 18px, var(--streak), transparent),
+    radial-gradient(1px 1px at 151px 88px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 151px 93px, var(--streak), transparent),
+    radial-gradient(1px 1px at 211px 31px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 211px 36px, var(--streak), transparent),
+    radial-gradient(1px 1px at 61px 132px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 61px 137px, var(--streak), transparent),
+    radial-gradient(1px 1px at 182px 167px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 182px 172px, var(--streak), transparent),
+    radial-gradient(1px 1px at 254px 121px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 254px 126px, var(--streak), transparent),
+    radial-gradient(1px 1px at 37px 214px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 37px 219px, var(--streak), transparent),
+    radial-gradient(1px 1px at 119px 236px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 119px 241px, var(--streak), transparent),
+    radial-gradient(1px 1px at 232px 251px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 232px 256px, var(--streak), transparent);
+}
+
+/* Near layer: fewer, larger, brighter stars, faster, twinkling. */
+body::after {
+  --tile: 430px;
+  --drift: 30s;
+  background-image:
+    radial-gradient(1.5px 1.5px at 71px 59px, var(--star), transparent),
+    radial-gradient(0.75px 12px at 71px 69px, var(--streak), transparent),
+    radial-gradient(1.5px 1.5px at 313px 104px, var(--star), transparent),
+    radial-gradient(0.75px 12px at 313px 114px, var(--streak), transparent),
+    radial-gradient(2px 2px at 197px 211px, var(--star), transparent),
+    radial-gradient(0.75px 12px at 197px 221px, var(--streak), transparent),
+    radial-gradient(1.5px 1.5px at 389px 297px, var(--star), transparent),
+    radial-gradient(0.75px 12px at 389px 307px, var(--streak), transparent),
+    radial-gradient(1.5px 1.5px at 113px 344px, var(--star), transparent),
+    radial-gradient(0.75px 12px at 113px 354px, var(--streak), transparent),
+    radial-gradient(2px 2px at 271px 391px, var(--star-accent), transparent),
+    radial-gradient(0.75px 12px at 271px 401px, var(--streak), transparent);
+  animation:
+    star-drift var(--drift) linear infinite,
+    star-twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes star-drift {
+  from {
+    transform: rotate(var(--star-angle)) translateY(0);
+  }
+  to {
+    transform: rotate(var(--star-angle)) translateY(calc(-1 * var(--tile)));
+  }
+}
+
+@keyframes star-twinkle {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
+}
+
 a {
-  color: var(--teal);
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -56,7 +154,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -66,82 +164,74 @@ input {
   color: inherit;
 }
 
-/* ---------- Header ---------- */
+/* ---------- Header and footer ---------- */
 
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  min-height: var(--header-h);
-  padding: 0.75rem clamp(1.25rem, 3vw, 2.5rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  background: rgba(13, 13, 20, 0.3);
-  backdrop-filter: blur(16px);
-}
-
-/* Neon line along the bottom: teal to pink with a soft glow. */
-.site-header::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--teal), var(--pink));
-  box-shadow:
-    0 0 8px color-mix(in srgb, var(--teal) 50%, transparent),
-    0 0 12px color-mix(in srgb, var(--pink) 35%, transparent);
-  pointer-events: none;
+  gap: 1rem;
+  padding: 1.1rem clamp(1rem, 4vw, 2.5rem);
+  background: var(--header-bg);
+  backdrop-filter: blur(8px);
 }
 
 .brand {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  column-gap: 0.9rem;
 }
 
 .brand-name {
   font-family: var(--brand);
-  font-weight: 700;
-  font-size: 1.4rem;
-  line-height: 1;
-  /* Room below the baseline so the gradient covers descenders. */
-  padding-block: 0.15em;
-  color: transparent;
-  background: linear-gradient(90deg, var(--teal), var(--pink), var(--teal)) 0 0 / 200% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  animation: brand-shift 6s ease-in-out infinite alternate;
-}
-
-@keyframes brand-shift {
-  to {
-    background-position: 100% 0;
-  }
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--text-h);
 }
 
 .brand-tag {
   font-family: var(--mono);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--muted);
 }
 
 .header-links {
   display: flex;
-  gap: 1.25rem;
-  font-size: 0.9rem;
+  gap: 1.5rem;
 }
 
 .header-link {
+  font-family: var(--brand);
+  font-weight: 600;
+  font-size: 0.9rem;
   color: var(--text);
+  white-space: nowrap;
+  transition: color 0.2s, text-shadow 0.2s;
 }
 
 .header-link:hover {
-  color: var(--teal);
-  text-decoration: none;
+  color: var(--accent);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* Phones: the logo and links can't share a row, so stack them, centred. */
+@media (max-width: 640px) {
+  .site-header {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  .brand {
+    justify-content: center;
+  }
+}
+
+.site-footer {
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
 /* ---------- Layout ---------- */
@@ -169,24 +259,17 @@ input {
 }
 
 .panel {
-  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 16px;
 }
 
-.site-footer {
-  padding: 1.5rem;
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--muted);
-  border-top: 1px solid var(--border);
-}
 
 /* ---------- Settings ---------- */
 
 .settings {
   position: sticky;
-  top: calc(var(--header-h) + 1rem);
+  top: 1rem;
   padding: 1.25rem;
   display: grid;
   gap: 1.25rem;
@@ -200,8 +283,8 @@ input {
 
 .panel-title {
   margin: 0;
-  font-family: var(--brand);
-  font-size: 1.05rem;
+  font-family: var(--display);
+  font-size: 1.15rem;
   color: var(--text-h);
 }
 
@@ -225,7 +308,7 @@ input {
 
 .field-label output {
   font-family: var(--mono);
-  color: var(--teal);
+  color: var(--accent);
 }
 
 .hint {
@@ -266,8 +349,8 @@ input {
 
 .segmented button[aria-pressed='true'],
 .chips button[aria-pressed='true'] {
-  color: var(--bg);
-  background: var(--teal);
+  color: var(--accent);
+  background: var(--accent-bg);
   font-weight: 600;
 }
 
@@ -285,12 +368,12 @@ input {
 }
 
 .chips button[aria-pressed='true'] {
-  border-color: var(--teal);
+  border-color: var(--accent);
 }
 
 input[type='range'] {
   width: 100%;
-  accent-color: var(--teal);
+  accent-color: var(--accent);
 }
 
 input[type='range']:disabled {
@@ -322,7 +405,7 @@ input[type='range']:disabled {
 }
 
 .size-inputs input:focus {
-  border-color: var(--teal);
+  border-color: var(--accent);
   outline: none;
 }
 
@@ -339,9 +422,9 @@ input[type='range']:disabled {
   justify-items: center;
   gap: 0.5rem;
   padding: 4rem 1.5rem;
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
-  border: 1.5px dashed var(--border);
-  border-radius: 12px;
+  border: 2px dashed var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
   cursor: pointer;
   transition:
     border-color 0.2s,
@@ -349,8 +432,8 @@ input[type='range']:disabled {
 }
 
 .dropzone-target:hover {
-  border-color: var(--pink);
-  box-shadow: 0 0 24px color-mix(in srgb, var(--pink) 30%, transparent);
+  border-color: var(--accent);
+  box-shadow: 0 0 24px var(--glow);
 }
 
 .dropzone.compact .dropzone-target {
@@ -363,7 +446,7 @@ input[type='range']:disabled {
 .dropzone-icon {
   width: 3rem;
   height: 3rem;
-  color: var(--teal);
+  color: var(--accent);
 }
 
 .compact .dropzone-icon {
@@ -372,8 +455,9 @@ input[type='range']:disabled {
 }
 
 .dropzone-title {
-  font-family: var(--brand);
-  font-size: 1.15rem;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 600;
   color: var(--text-h);
 }
 
@@ -397,7 +481,7 @@ input[type='range']:disabled {
   padding: 0;
   background: none;
   border: 0;
-  color: var(--teal);
+  color: var(--accent);
   cursor: pointer;
 }
 
@@ -426,18 +510,18 @@ input[type='range']:disabled {
 }
 
 .button:hover:not(:disabled) {
-  border-color: var(--teal);
+  border-color: var(--accent);
   text-decoration: none;
 }
 
 .button.primary {
-  color: var(--bg);
-  background: var(--teal);
-  border-color: var(--teal);
+  color: #14151a;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .button.primary:hover:not(:disabled) {
-  box-shadow: 0 0 16px color-mix(in srgb, var(--teal) 55%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
 .button:disabled {
@@ -463,7 +547,7 @@ input[type='range']:disabled {
 }
 
 .icon-button:hover {
-  color: var(--pink);
+  color: var(--danger);
   background: var(--surface-2);
 }
 
@@ -477,13 +561,13 @@ input[type='range']:disabled {
 }
 
 .badge.saved {
-  color: var(--teal);
-  background: color-mix(in srgb, var(--teal) 14%, transparent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .badge.grew {
-  color: var(--pink);
-  background: color-mix(in srgb, var(--pink) 16%, transparent);
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
 }
 
 .spinner {
@@ -492,8 +576,8 @@ input[type='range']:disabled {
   height: 0.8em;
   margin-left: 0.4em;
   vertical-align: -0.05em;
-  border: 2px solid color-mix(in srgb, var(--teal) 30%, transparent);
-  border-top-color: var(--teal);
+  border: 2px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -553,11 +637,11 @@ input[type='range']:disabled {
 }
 
 .result.status-done:hover {
-  border-color: color-mix(in srgb, var(--pink) 60%, var(--border));
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
 }
 
 .result.status-error {
-  border-color: color-mix(in srgb, var(--pink) 45%, var(--border));
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
 }
 
 .thumb {
@@ -616,7 +700,7 @@ input[type='range']:disabled {
 }
 
 .error-text {
-  color: var(--pink);
+  color: var(--danger);
 }
 
 .result-actions {
@@ -649,9 +733,7 @@ input[type='range']:disabled {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
-  box-shadow:
-    0 0 40px color-mix(in srgb, var(--teal) 18%, transparent),
-    0 0 60px color-mix(in srgb, var(--pink) 14%, transparent);
+  box-shadow: 0 0 40px var(--glow);
 }
 
 .compare::backdrop {
@@ -708,8 +790,8 @@ input[type='range']:disabled {
   bottom: 0;
   width: 2px;
   margin-left: -1px;
-  background: linear-gradient(var(--teal), var(--pink));
-  box-shadow: 0 0 10px color-mix(in srgb, var(--pink) 60%, transparent);
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--glow);
   pointer-events: none;
 }
 
@@ -733,21 +815,18 @@ input[type='range']:disabled {
   display: grid;
   place-items: center;
   background: rgba(13, 13, 20, 0.8);
-  border: 2px dashed var(--pink);
+  border: 3px dashed var(--accent);
   pointer-events: none;
 }
 
 .drop-overlay span {
-  font-family: var(--brand);
-  font-size: 1.8rem;
+  font-family: var(--display);
+  font-size: 1.75rem;
+  font-weight: 600;
   color: var(--text-h);
-  text-shadow:
-    0 0 12px var(--teal),
-    0 0 24px var(--pink);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brand-name,
   .spinner {
     animation: none;
   }
