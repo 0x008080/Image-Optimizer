@@ -13,7 +13,7 @@ browser. Everything runs locally, so your images are never uploaded.
 - Download images one at a time, or all at once as a zip
 - Changing a setting re-runs the whole batch automatically
 - Re-encoding strips metadata such as camera details and GPS location
-- A generated sample image to try it without your own files
+- A sample image (the Slug Crossing logo) to try it without your own files
 
 ## How it works
 
