@@ -9,7 +9,7 @@ import { DEFAULT_SETTINGS, FORMATS, type Format, type Settings } from './optimiz
 import { makeSampleImage } from './sample'
 
 const REPO_URL = 'https://github.com/0x008080/Image-Optimizer'
-const PORTFOLIO_URL = 'https://0x008080.github.io/BeyondBytecode/'
+const PORTFOLIO_URL = 'https://beyondbytecode.com/'
 
 export type Item = {
   id: number
