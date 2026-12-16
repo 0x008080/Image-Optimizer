@@ -9,8 +9,7 @@ import { DEFAULT_SETTINGS, FORMATS, type Format, type Settings } from './optimiz
 import { makeSampleImage } from './sample'
 
 const REPO_URL = 'https://github.com/0x008080/Image-Optimizer'
-// TODO: replace with the portfolio's URL once it's deployed.
-const PORTFOLIO_URL = '#'
+const PORTFOLIO_URL = 'https://0x008080.github.io/BeyondBytecode/'
 
 export type Item = {
   id: number
